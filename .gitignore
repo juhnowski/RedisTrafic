@@ -1,0 +1,3 @@
+redis_data/
+redis_bench_blocks/
+entropy_analyzer/target/

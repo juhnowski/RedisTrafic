@@ -17,6 +17,8 @@
     {
       devShells.${system}.default = pkgs.mkShell {
         buildInputs = [
+          pkgs.cargo
+          pkgs.rustc
           pkgs.redis
           pythonEnv
         ];
@@ -49,11 +51,13 @@ EOF
           echo "   start-redis - Запустить локальный сервер Redis"
           echo "   stop-redis  - Остановить сервер Redis"
           echo "   run-bench   - Сгенерировать данные и забрать RDB-дамп"
+          echo "   run-entropy - Вычислить энтропию"
           echo "--------------------------------------------------------"
 
           alias start-redis="redis-server \$REDIS_CONF --daemonize yes"
           alias stop-redis="redis-cli -p \$PORT shutdown"
           alias run-bench="python collect_redis_blocks.py"
+          alias run-entropy="cargo run --release --manifest-path=$PWD/entropy_analyzer/Cargo.toml --"
         '';
       };
     };
